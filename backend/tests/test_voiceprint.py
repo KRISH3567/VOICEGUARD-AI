@@ -124,5 +124,10 @@ class VoiceprintTests(unittest.TestCase):
         self.assertIn("does not match", different["message"])
 
 
+    def test_extract_embedding_silence_returns_zero_vector(self) -> None:
+        silence = make_pcm_wav([0.0] * 1024)
+        vec = extract_embedding(silence)
+        self.assertEqual(vec, [0.0] * EMBEDDING_SIZE)
+
 if __name__ == "__main__":
     unittest.main()
